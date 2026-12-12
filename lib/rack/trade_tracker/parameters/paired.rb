@@ -11,7 +11,7 @@ module Rack
           params = base.send(:params)
 
           (PERMITTED_PARAMS.dup << REDIRECT_PARAM).each do |param|
-            define_method param.underscore do
+            base.define_singleton_method param.underscore do
               params[param] || MISSING_PARAM_VALUE
             end
           end
