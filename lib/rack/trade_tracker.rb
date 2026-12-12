@@ -5,7 +5,7 @@ require_relative "trade_tracker/handler"
 module Rack
 
   class TradeTracker
-    TRACKBACK_URL = 'http://tc.tradetracker.net'.freeze
+    TRACKBACK_URL = 'https://tc.tradetracker.net'.freeze
     
     InitializationError = Class.new(RuntimeError)
     

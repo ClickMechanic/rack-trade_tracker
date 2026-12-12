@@ -33,7 +33,7 @@ RSpec.describe Rack::TradeTracker::Handler do
           allow(Rack::TradeTracker::Cookie).to receive(:new).and_return(cookie)
           @status, @headers, @body = subject.call(env)
           url = URI(headers['Location'])
-          @trackback_url = URI::HTTP.build(host: url.host).to_s
+          @trackback_url = URI::Generic.build(scheme: url.scheme, host: url.host).to_s
           @query = url.query.split('&').map { |attr| attr.split('=', -1) }.to_h if url.query
         end
 
